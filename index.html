@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المهندس محمد الهواري - موقع احترافي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: #333;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav a, nav button {
+            color: white;
+            padding: 15px 25px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1em;
+            transition: background 0.3s;
+        }
+
+        nav a:hover, nav button:hover {
+            background: #667eea;
+        }
+
+        main {
+            padding: 40px;
+        }
+
+        section {
+            margin-bottom: 40px;
+            display: none;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .service-card {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .service-card h3 {
+            color: #764ba2;
+            margin-bottom: 10px;
+        }
+
+        form {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 600px;
+        }
+
+        form label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        form input, form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-family: Arial, sans-serif;
+            font-size: 1em;
+        }
+
+        form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        form input:focus, form textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 15px;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .contact-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .contact-info p {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .admin-login {
+            max-width: 400px;
+            margin: 50px auto;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            main {
+                padding: 20px;
+            }
+            nav {
+                flex-direction: column;
+            }
+            nav a, nav button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>المهندس محمد الهواري</h1>
+            <p>مهندس برمجيات متخصص في تطوير الويب والتطبيقات</p>
+        </header>
+
+        <nav>
+            <a href="#" onclick="showSection('home')">الرئيسية</a>
+            <a href="#" onclick="showSection('services')">الخدمات</a>
+            <a href="#" onclick="showSection('portfolio')">أعمالي</a>
+            <a href="#" onclick="showSection('contact')">تواصل معي</a>
+            <button onclick="showAdminLogin()">لوحة التحكم</button>
+        </nav>
+
+        <main>
+            <!-- الرئيسية -->
+            <section id="home" class="active">
+                <h2>أهلاً وسهلاً</h2>
+                <p style="font-size: 1.1em; line-height: 1.8; color: #555;">
+                    أنا محمد الهواري، مهندس برمجيات محترف متخصص في تطوير تطبيقات الويب الحديثة والمتقدمة.
+                    لدي خبرة طويلة في بناء الحلول البرمجية المتكاملة والموثوقة التي تساعد الشركات على تحقيق أهدافهم.
+                </p>
+                <div class="stats">
+                    <div class="stat-card">
+                        <h3>+50</h3>
+                        <p>مشروع منجز</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>+30</h3>
+                        <p>عميل راضي</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>+8</h3>
+                        <p>سنوات خبرة</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- الخدمات -->
+            <section id="services">
+                <h2>الخدمات</h2>
+                <div class="service-card">
+                    <h3>تطوير تطبيقات الويب</h3>
+                    <p>بناء تطبيقات ويب حديثة وسريعة باستخدام أحدث التقنيات والأطر البرمجية.</p>
+                </div>
+                <div class="service-card">
+                    <h3>تطوير تطبيقات الجوال</h3>
+                    <p>تطوير تطبيقات جوال احترافية لأنظمة iOS و Android.</p>
+                </div>
+                <div class="service-card">
+                    <h3>استشارات تقنية</h3>
+                    <p>تقديم استشارات متخصصة في اختيار التقنيات المناسبة لمشاريعك.</p>
+                </div>
+                <div class="service-card">
+                    <h3>صيانة وتطوير الأنظمة</h3>
+                    <p>صيانة دورية وتطوير مستمر للأنظمة والتطبيقات الموجودة.</p>
+                </div>
+            </section>
+
+            <!-- أعمالي -->
+            <section id="portfolio">
+                <h2>أعمالي السابقة</h2>
+                <div class="service-card">
+                    <h3>نظام إدارة المدارس</h3>
+                    <p>نظام متكامل لإدارة المدارس يشمل: إدارة الطلاب، المعلمين، الدرجات والمناهج.</p>
+                </div>
+                <div class="service-card">
+                    <h3>تطبيق التجارة الإلكترونية</h3>
+                    <p>منصة تجارة إلكترونية متقدمة مع نظام دفع وإدارة المخزون.</p>
+                </div>
+                <div class="service-card">
+                    <h3>نظام CRM متقدم</h3>
+                    <p>نظام لإدارة العلاقات مع العملاء بميزات متقدمة للتحليل والتقارير.</p>
+                </div>
+                <div class="service-card">
+                    <h3>تطبيق الحجز الآلي</h3>
+                    <p>تطبيق متخصص في الحجز الآلي للفنادق والمطاعم والعيادات.</p>
+                </div>
+            </section>
+
+            <!-- تواصل معي -->
+            <section id="contact">
+                <h2>تواصل معي</h2>
+                <form onsubmit="sendMessage(event)">
+                    <label for="name">الاسم:</label>
+                    <input type="text" id="name" name="name" required>
+
+                    <label for="email">البريد الإلكتروني:</label>
+                    <input type="email" id="email" name="email" required>
+
+                    <label for="phone">رقم الهاتف:</label>
+                    <input type="tel" id="phone" name="phone">
+
+                    <label for="message">الرسالة:</label>
+                    <textarea id="message" name="message" required></textarea>
+
+                    <button type="submit">إرسال الرسالة</button>
+                </form>
+
+                <div class="contact-info">
+                    <h3>معلومات التواصل</h3>
+                    <p>📱 الهاتف: <strong>01033018680</strong></p>
+                    <p>✉️ البريد: <strong>eng.alhawarym@gmail.com</strong></p>
+                    <p>📍 الموقع: <strong>جمهورية مصر العربية</strong></p>
+                </div>
+            </section>
+
+            <!-- لوحة التحكم -->
+            <section id="admin">
+                <h2>لوحة التحكم</h2>
+                <div class="admin-login" id="loginForm">
+                    <h3>تسجيل الدخول</h3>
+                    <form onsubmit="loginAdmin(event)">
+                        <label for="password">كلمة السر:</label>
+                        <input type="password" id="password" name="password" required>
+                        <button type="submit">دخول</button>
+                    </form>
+                </div>
+
+                <div id="adminPanel" style="display: none;">
+                    <h3>أهلاً في لوحة التحكم</h3>
+                    <button onclick="logoutAdmin()">تسجيل الخروج</button>
+
+                    <h3 style="margin-top: 30px;">إضافة ملف للتحميل</h3>
+                    <form onsubmit="addFile(event)">
+                        <label for="fileName">اسم الملف:</label>
+                        <input type="text" id="fileName" name="fileName" required>
+
+                        <label for="fileDesc">وصف الملف:</label>
+                        <textarea id="fileDesc" name="fileDesc" required></textarea>
+
+                        <label for="fileLink">رابط التحميل:</label>
+                        <input type="url" id="fileLink" name="fileLink" required>
+
+                        <label for="filePassword">كلمة سر الملف (اختياري):</label>
+                        <input type="password" id="filePassword" name="filePassword">
+
+                        <button type="submit">إضافة الملف</button>
+                    </form>
+
+                    <h3 style="margin-top: 30px;">الملفات المضافة</h3>
+                    <div id="filesList"></div>
+
+                    <h3 style="margin-top: 30px;">الرسائل المستلمة</h3>
+                    <div id="messagesList"></div>
+
+                    <h3 style="margin-top: 30px;">تغيير كلمة السر</h3>
+                    <form onsubmit="changePassword(event)">
+                        <label for="oldPassword">كلمة السر القديمة:</label>
+                        <input type="password" id="oldPassword" name="oldPassword" required>
+
+                        <label for="newPassword">كلمة السر الجديدة:</label>
+                        <input type="password" id="newPassword" name="newPassword" required>
+
+                        <button type="submit">تحديث كلمة السر</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 المهندس محمد الهواري - جميع الحقوق محفوظة</p>
+        </footer>
+    </div>
+
+    <script>
+        // البيانات المحلية
+        let adminPassword = 'admin123';
+        let isLoggedIn = false;
+        let files = JSON.parse(localStorage.getItem('files')) || [];
+        let messages = JSON.parse(localStorage.getItem('messages')) || [];
+        let downloads = JSON.parse(localStorage.getItem('downloads')) || {};
+
+        // عرض القسم المختار
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => section.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        // عرض نموذج تسجيل الدخول
+        function showAdminLogin() {
+            showSection('admin');
+        }
+
+        // تسجيل الدخول
+        function loginAdmin(event) {
+            event.preventDefault();
+            const password = document.getElementById('password').value;
+            
+            if (password === adminPassword) {
+                isLoggedIn = true;
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+                loadFiles();
+                loadMessages();
+                alert('تم تسجيل الدخول بنجاح!');
+            } else {
+                alert('كلمة السر غير صحيحة!');
+            }
+        }
+
+        // تسجيل الخروج
+        function logoutAdmin() {
+            isLoggedIn = false;
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('adminPanel').style.display = 'none';
+            document.getElementById('password').value = '';
+            showSection('home');
+        }
+
+        // إضافة ملف
+        function addFile(event) {
+            event.preventDefault();
+            
+            const file = {
+                id: Date.now(),
+                name: document.getElementById('fileName').value,
+                description: document.getElementById('fileDesc').value,
+                link: document.getElementById('fileLink').value,
+                password: document.getElementById('filePassword').value || '',
+                downloads: 0,
+                date: new Date().toLocaleDateString('ar-EG')
+            };
+
+            files.push(file);
+            localStorage.setItem('files', JSON.stringify(files));
+            
+            event.target.reset();
+            loadFiles();
+            alert('تم إضافة الملف بنجاح!');
+        }
+
+        // تحميل الملفات
+        function loadFiles() {
+            const filesList = document.getElementById('filesList');
+            filesList.innerHTML = '';
+            
+            files.forEach(file => {
+                const fileDiv = document.createElement('div');
+                fileDiv.className = 'service-card';
+                fileDiv.innerHTML = `
+                    <h4>${file.name}</h4>
+                    <p>${file.description}</p>
+                    <p>التحميلات: ${file.downloads} | التاريخ: ${file.date}</p>
+                    <button onclick="editFile(${file.id})">تعديل</button>
+                    <button onclick="deleteFile(${file.id})">حذف</button>
+                `;
+                filesList.appendChild(fileDiv);
+            });
+        }
+
+        // حذف ملف
+        function deleteFile(id) {
+            if (confirm('هل تريد حذف هذا الملف؟')) {
+                files = files.filter(f => f.id !== id);
+                localStorage.setItem('files', JSON.stringify(files));
+                loadFiles();
+                alert('تم حذف الملف بنجاح!');
+            }
+        }
+
+        // إرسال رسالة
+        function sendMessage(event) {
+            event.preventDefault();
+            
+            const message = {
+                id: Date.now(),
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                message: document.getElementById('message').value,
+                date: new Date().toLocaleDateString('ar-EG') + ' ' + new Date().toLocaleTimeString('ar-EG')
+            };
+
+            messages.push(message);
+            localStorage.setItem('messages', JSON.stringify(messages));
+            
+            event.target.reset();
+            alert('شكراً! تم استقبال رسالتك بنجاح');
+        }
+
+        // تحميل الرسائل
+        function loadMessages() {
+            const messagesList = document.getElementById('messagesList');
+            messagesList.innerHTML = '';
+            
+            messages.forEach(msg => {
+                const msgDiv = document.createElement('div');
+                msgDiv.className = 'service-card';
+                msgDiv.innerHTML = `
+                    <h4>من: ${msg.name}</h4>
+                    <p><strong>البريد:</strong> ${msg.email}</p>
+                    <p><strong>الهاتف:</strong> ${msg.phone || 'لم يتم إدراجه'}</p>
+                    <p><strong>الرسالة:</strong> ${msg.message}</p>
+                    <p><small>التاريخ: ${msg.date}</small></p>
+                    <button onclick="deleteMessage(${msg.id})">حذف</button>
+                `;
+                messagesList.appendChild(msgDiv);
+            });
+        }
+
+        // حذف رسالة
+        function deleteMessage(id) {
+            if (confirm('هل تريد حذف هذه الرسالة؟')) {
+                messages = messages.filter(m => m.id !== id);
+                localStorage.setItem('messages', JSON.stringify(messages));
+                loadMessages();
+                alert('تم حذف الرسالة بنجاح!');
+            }
+        }
+
+        // تغيير كلمة السر
+        function changePassword(event) {
+            event.preventDefault();
+            
+            const oldPassword = document.getElementById('oldPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            
+            if (oldPassword === adminPassword) {
+                adminPassword = newPassword;
+                event.target.reset();
+                alert('تم تحديث كلمة السر بنجاح!');
+            } else {
+                alert('كلمة السر القديمة غير صحيحة!');
+            }
+        }
+    </script>
+</body>
+</html>
