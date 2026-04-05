@@ -13,7 +13,7 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #0066cc 0%, #ff3333 100%);
             min-height: 100vh;
             padding: 20px;
         }
@@ -28,7 +28,7 @@
         }
 
         header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #0066cc 0%, #ff3333 100%);
             color: white;
             padding: 40px 20px;
             text-align: center;
@@ -37,6 +37,7 @@
         header h1 {
             font-size: 2.5em;
             margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
         }
 
         header p {
@@ -45,26 +46,30 @@
         }
 
         nav {
-            background: #333;
+            background: #222;
             padding: 0;
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
+            overflow-y: auto;
+            max-height: 120px;
         }
 
         nav a, nav button {
             color: white;
-            padding: 15px 25px;
+            padding: 15px 20px;
             text-decoration: none;
             cursor: pointer;
             border: none;
             background: none;
-            font-size: 1em;
-            transition: background 0.3s;
+            font-size: 0.95em;
+            transition: all 0.3s;
+            white-space: nowrap;
         }
 
         nav a:hover, nav button:hover {
-            background: #667eea;
+            background: linear-gradient(135deg, #0066cc 0%, #ff3333 100%);
+            transform: scale(1.1);
         }
 
         main {
@@ -74,6 +79,12 @@
         section {
             margin-bottom: 40px;
             display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
         }
 
         section.active {
@@ -81,54 +92,66 @@
         }
 
         h2 {
-            color: #667eea;
+            background: linear-gradient(135deg, #0066cc 0%, #ff3333 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             margin-bottom: 20px;
             font-size: 2em;
-            border-bottom: 3px solid #667eea;
+            border-bottom: 3px solid #ff3333;
             padding-bottom: 10px;
         }
 
-        .service-card {
-            background: #f8f9fa;
+        h3 {
+            color: #0066cc;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f0f8ff 0%, #fff0f5 100%);
             padding: 20px;
             margin: 15px 0;
             border-radius: 10px;
-            border-left: 5px solid #667eea;
-            transition: transform 0.3s;
+            border-left: 5px solid #ff3333;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
         }
 
-        .service-card:hover {
+        .card:hover {
             transform: translateX(10px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+            box-shadow: 0 5px 20px rgba(255, 51, 51, 0.3);
+            border-left-color: #0066cc;
         }
 
-        .service-card h3 {
-            color: #764ba2;
+        .card h4 {
+            color: #ff3333;
             margin-bottom: 10px;
         }
 
         form {
-            background: #f8f9fa;
+            background: linear-gradient(135deg, #f0f8ff 0%, #fff0f5 100%);
             padding: 30px;
             border-radius: 10px;
             max-width: 600px;
+            margin: 20px 0;
         }
 
         form label {
             display: block;
             margin-top: 15px;
             font-weight: bold;
-            color: #333;
+            color: #0066cc;
         }
 
         form input, form textarea {
             width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            border: 2px solid #ddd;
+            padding: 12px;
+            margin-top: 8px;
+            border: 2px solid #0066cc;
             border-radius: 5px;
             font-family: Arial, sans-serif;
             font-size: 1em;
+            transition: all 0.3s;
         }
 
         form textarea {
@@ -138,12 +161,13 @@
 
         form input:focus, form textarea:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+            border-color: #ff3333;
+            box-shadow: 0 0 10px rgba(255, 51, 51, 0.5);
+            background: #fff;
         }
 
         button {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #0066cc 0%, #ff3333 100%);
             color: white;
             padding: 12px 30px;
             border: none;
@@ -151,27 +175,35 @@
             cursor: pointer;
             font-size: 1em;
             margin-top: 15px;
-            transition: transform 0.2s;
+            transition: all 0.3s;
+            font-weight: bold;
         }
 
         button:hover {
             transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255, 51, 51, 0.4);
+        }
+
+        button:active {
+            transform: scale(0.98);
         }
 
         .contact-info {
-            background: #f8f9fa;
+            background: linear-gradient(135deg, #e6f2ff 0%, #ffe6ec 100%);
             padding: 20px;
             border-radius: 10px;
             margin: 20px 0;
+            border: 2px solid #0066cc;
         }
 
         .contact-info p {
             margin: 10px 0;
             font-size: 1.1em;
+            color: #333;
         }
 
         footer {
-            background: #333;
+            background: #222;
             color: white;
             text-align: center;
             padding: 20px;
@@ -181,10 +213,11 @@
         .admin-login {
             max-width: 400px;
             margin: 50px auto;
-            background: #f8f9fa;
+            background: linear-gradient(135deg, #f0f8ff 0%, #fff0f5 100%);
             padding: 30px;
             border-radius: 10px;
             text-align: center;
+            border: 2px solid #0066cc;
         }
 
         .stats {
@@ -195,16 +228,76 @@
         }
 
         .stat-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #0066cc 0%, #ff3333 100%);
             color: white;
             padding: 20px;
             border-radius: 10px;
             text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
         }
 
         .stat-card h3 {
-            font-size: 2em;
+            font-size: 2.5em;
             margin-bottom: 10px;
+            color: white;
+        }
+
+        .messages-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .message-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-right: 4px solid #0066cc;
+        }
+
+        .message-item:hover {
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ff3333;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin: 5px;
+        }
+
+        /* نافذة كلمة السر */
+        .password-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        
+        .password-modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 350px;
+            width: 90%;
+        }
+        
+        .password-modal-content input {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            border: 2px solid #0066cc;
+            border-radius: 8px;
         }
 
         @media (max-width: 768px) {
@@ -215,231 +308,304 @@
                 padding: 20px;
             }
             nav {
-                flex-direction: column;
+                max-height: none;
             }
             nav a, nav button {
-                width: 100%;
-                text-align: center;
+                padding: 12px 15px;
+                font-size: 0.85em;
             }
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            form {
+                padding: 20px;
+            }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #0066cc;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+        
+        /* إدارة الملفات */
+        .file-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .file-info {
+            flex: 1;
+        }
+        
+        .file-actions button {
+            margin: 5px;
+            padding: 8px 15px;
+        }
+        
+        .downloads-list {
+            display: grid;
+            gap: 15px;
         }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>المهندس محمد الهواري</h1>
+            <h1>🚀 المهندس محمد الهواري</h1>
             <p>مهندس برمجيات متخصص في تطوير الويب والتطبيقات</p>
         </header>
 
         <nav>
-            <a href="#" onclick="showSection('home')">الرئيسية</a>
-            <a href="#" onclick="showSection('services')">الخدمات</a>
-            <a href="#" onclick="showSection('portfolio')">أعمالي</a>
-            <a href="#" onclick="showSection('contact')">تواصل معي</a>
-            <button onclick="showAdminLogin()">لوحة التحكم</button>
+            <a href="#" onclick="showSection('home'); playSound()">🏠 الرئيسية</a>
+            <a href="#" onclick="showSection('services'); playSound()">⚙️ الخدمات</a>
+            <a href="#" onclick="showSection('portfolio'); playSound()">🎨 أعمالي</a>
+            <a href="#" onclick="showSection('tools'); playSound()">🔧 أدوات مفيدة</a>
+            <a href="#" onclick="showSection('tutorials'); playSound()">📚 الكورسات</a>
+            <a href="#" onclick="showSection('downloads'); playSound()">💾 ملفات للتحميل</a>
+            <a href="#" onclick="showSection('games'); playSound()">🎮 الألعاب</a>
+            <a href="#" onclick="showSection('news'); playSound()">📰 أخبار التقنية</a>
+            <a href="#" onclick="showSection('contact'); playSound()">📞 تواصل</a>
+            <button onclick="showAdminLogin(); playSound()">🔐 لوحة التحكم</button>
         </nav>
 
         <main>
             <!-- الرئيسية -->
             <section id="home" class="active">
-                <h2>أهلاً وسهلاً</h2>
+                <h2>🎯 أهلاً وسهلاً بك</h2>
                 <p style="font-size: 1.1em; line-height: 1.8; color: #555;">
                     أنا محمد الهواري، مهندس برمجيات محترف متخصص في تطوير تطبيقات الويب الحديثة والمتقدمة.
                     لدي خبرة طويلة في بناء الحلول البرمجية المتكاملة والموثوقة التي تساعد الشركات على تحقيق أهدافهم.
+                    في هذا الموقع ستجد كل ما تحتاجه من خدمات واستشارات تقنية متخصصة.
                 </p>
                 <div class="stats">
                     <div class="stat-card">
-                        <h3>+50</h3>
+                        <h3 id="statProjects">50+</h3>
                         <p>مشروع منجز</p>
                     </div>
                     <div class="stat-card">
-                        <h3>+30</h3>
+                        <h3 id="statClients">30+</h3>
                         <p>عميل راضي</p>
                     </div>
                     <div class="stat-card">
-                        <h3>+8</h3>
+                        <h3 id="statYears">8+</h3>
                         <p>سنوات خبرة</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="statDownloads">0</h3>
+                        <p>إجمالي التحميلات</p>
                     </div>
                 </div>
             </section>
 
             <!-- الخدمات -->
             <section id="services">
-                <h2>الخدمات</h2>
-                <div class="service-card">
-                    <h3>تطوير تطبيقات الويب</h3>
-                    <p>بناء تطبيقات ويب حديثة وسريعة باستخدام أحدث التقنيات والأطر البرمجية.</p>
-                </div>
-                <div class="service-card">
-                    <h3>تطوير تطبيقات الجوال</h3>
-                    <p>تطوير تطبيقات جوال احترافية لأنظمة iOS و Android.</p>
-                </div>
-                <div class="service-card">
-                    <h3>استشارات تقنية</h3>
-                    <p>تقديم استشارات متخصصة في اختيار التقنيات المناسبة لمشاريعك.</p>
-                </div>
-                <div class="service-card">
-                    <h3>صيانة وتطوير الأنظمة</h3>
-                    <p>صيانة دورية وتطوير مستمر للأنظمة والتطبيقات الموجودة.</p>
-                </div>
+                <h2>⚙️ الخدمات المتخصصة</h2>
+                <div class="card"><h4>🌐 تطوير تطبيقات الويب</h4><p>بناء تطبيقات ويب حديثة وسريعة باستخدام أحدث التقنيات.</p></div>
+                <div class="card"><h4>📱 تطوير تطبيقات الجوال</h4><p>تطوير تطبيقات جوال احترافية لأنظمة iOS و Android.</p></div>
+                <div class="card"><h4>🔍 استشارات تقنية</h4><p>تقديم استشارات متخصصة في اختيار التقنيات المناسبة.</p></div>
+                <div class="card"><h4>🛡️ أمان البيانات</h4><p>حماية تطبيقاتك من الثغرات الأمنية.</p></div>
+                <div class="card"><h4>⚡ تحسين الأداء</h4><p>تحسين سرعة وأداء التطبيقات والمواقع.</p></div>
+                <div class="card"><h4>🔧 صيانة وتطوير الأنظمة</h4><p>صيانة دورية وتطوير مستمر للأنظمة.</p></div>
             </section>
 
             <!-- أعمالي -->
             <section id="portfolio">
-                <h2>أعمالي السابقة</h2>
-                <div class="service-card">
-                    <h3>نظام إدارة المدارس</h3>
-                    <p>نظام متكامل لإدارة المدارس يشمل: إدارة الطلاب، المعلمين، الدرجات والمناهج.</p>
-                </div>
-                <div class="service-card">
-                    <h3>تطبيق التجارة الإلكترونية</h3>
-                    <p>منصة تجارة إلكترونية متقدمة مع نظام دفع وإدارة المخزون.</p>
-                </div>
-                <div class="service-card">
-                    <h3>نظام CRM متقدم</h3>
-                    <p>نظام لإدارة العلاقات مع العملاء بميزات متقدمة للتحليل والتقارير.</p>
-                </div>
-                <div class="service-card">
-                    <h3>تطبيق الحجز الآلي</h3>
-                    <p>تطبيق متخصص في الحجز الآلي للفنادق والمطاعم والعيادات.</p>
-                </div>
+                <h2>🎨 أعمالي السابقة</h2>
+                <div class="card"><h4>📊 نظام إدارة المدارس</h4><p>نظام متكامل لإدارة المدارس مع تقارير مفصلة.</p><span class="badge">Web</span></div>
+                <div class="card"><h4>🛒 تطبيق التجارة الإلكترونية</h4><p>منصة تجارة إلكترونية متقدمة مع نظام دفع آمن.</p><span class="badge">Full Stack</span></div>
+                <div class="card"><h4>👥 نظام CRM متقدم</h4><p>نظام لإدارة العلاقات مع العملاء بميزات متقدمة.</p><span class="badge">Enterprise</span></div>
+                <div class="card"><h4>🏨 تطبيق الحجز الآلي</h4><p>تطبيق متخصص في الحجز الآلي للفنادق والمطاعم.</p><span class="badge">Booking</span></div>
+            </section>
+
+            <!-- أدوات مفيدة -->
+            <section id="tools">
+                <h2>🔧 أدوات مفيدة</h2>
+                <div class="card"><h4>🎨 محرر الألوان</h4><p>أداة لاختيار وتحويل الألوان بين صيغ مختلفة</p><button onclick="colorTool()">فتح الأداة</button></div>
+                <div class="card"><h4>🔐 مولد كلمات السر</h4><p>أداة لإنشاء كلمات سر قوية وآمنة</p><button onclick="passwordGenerator()">فتح الأداة</button></div>
+                <div class="card"><h4>📝 محول النصوص</h4><p>تحويل النصوص بين صيغ مختلفة</p><button onclick="textConverter()">فتح الأداة</button></div>
+            </section>
+
+            <!-- الكورسات -->
+            <section id="tutorials">
+                <h2>📚 الكورسات والدروس التعليمية</h2>
+                <div class="card"><h4>🌐 كورس HTML و CSS</h4><p>تعلم أساسيات بناء المواقع من الصفر</p><button onclick="showCourse('html')">مشاهدة الكورس</button></div>
+                <div class="card"><h4>⚛️ كورس JavaScript المتقدم</h4><p>تعلم JavaScript بشكل عميق</p><button onclick="showCourse('js')">مشاهدة الكورس</button></div>
+                <div class="card"><h4>🐍 كورس Python للمبتدئين</h4><p>تعلم البرمجة باستخدام Python</p><button onclick="showCourse('python')">مشاهدة الكورس</button></div>
+            </section>
+
+            <!-- ملفات للتحميل -->
+            <section id="downloads">
+                <h2>💾 ملفات للتحميل</h2>
+                <div id="publicDownloadsList" class="downloads-list"></div>
+            </section>
+
+            <!-- الألعاب -->
+            <section id="games">
+                <h2>🎮 الألعاب الأصلية</h2>
+                <div class="card"><h4>🎯 لعبة الذاكرة</h4><button onclick="memoryGame()">العب الآن</button></div>
+                <div class="card"><h4>🐍 لعبة الثعبان</h4><button onclick="snakeGame()">العب الآن</button></div>
+                <div class="card"><h4>🎲 لعبة الأرقام</h4><button onclick="numberGame()">العب الآن</button></div>
+            </section>
+
+            <!-- أخبار التقنية -->
+            <section id="news">
+                <h2>📰 أخبار التقنية والبرمجة</h2>
+                <div class="card"><h4>🚀 آخر الأخبار في عالم البرمجة</h4><button onclick="showNews()">اقرأ المزيد</button></div>
+                <div class="card"><h4>🤖 الذكاء الاصطناعي والتعلم الآلي</h4><button onclick="showNews()">اقرأ المزيد</button></div>
             </section>
 
             <!-- تواصل معي -->
             <section id="contact">
-                <h2>تواصل معي</h2>
+                <h2>📞 تواصل معي مباشرة</h2>
                 <form onsubmit="sendMessage(event)">
-                    <label for="name">الاسم:</label>
+                    <label for="name">🧑 الاسم الكامل:</label>
                     <input type="text" id="name" name="name" required>
-
-                    <label for="email">البريد الإلكتروني:</label>
+                    <label for="email">📧 البريد الإلكتروني:</label>
                     <input type="email" id="email" name="email" required>
-
-                    <label for="phone">رقم الهاتف:</label>
+                    <label for="phone">📱 رقم الهاتف:</label>
                     <input type="tel" id="phone" name="phone">
-
-                    <label for="message">الرسالة:</label>
+                    <label for="subject">📝 الموضوع:</label>
+                    <input type="text" id="subject" name="subject" required>
+                    <label for="message">💬 الرسالة:</label>
                     <textarea id="message" name="message" required></textarea>
-
-                    <button type="submit">إرسال الرسالة</button>
+                    <button type="submit">إرسال الرسالة ✉️</button>
                 </form>
-
                 <div class="contact-info">
-                    <h3>معلومات التواصل</h3>
-                    <p>📱 الهاتف: <strong>01033018680</strong></p>
-                    <p>✉️ البريد: <strong>eng.alhawarym@gmail.com</strong></p>
-                    <p>📍 الموقع: <strong>جمهورية مصر العربية</strong></p>
+                    <p>📱 <strong>الهاتف:</strong> <a href="tel:01033018680">01033018680</a></p>
+                    <p>✉️ <strong>البريد:</strong> <a href="mailto:eng.alhawarym@gmail.com">eng.alhawarym@gmail.com</a></p>
+                    <p>💬 <strong>واتس أب:</strong> <a href="https://wa.me/201033018680" target="_blank">تحدث معي مباشرة</a></p>
+                    <p>📍 <strong>الموقع:</strong> جمهورية مصر العربية</p>
                 </div>
             </section>
 
             <!-- لوحة التحكم -->
             <section id="admin">
-                <h2>لوحة التحكم</h2>
+                <h2>🔐 لوحة التحكم الإدارية</h2>
                 <div class="admin-login" id="loginForm">
-                    <h3>تسجيل الدخول</h3>
+                    <h3>🔓 تسجيل الدخول</h3>
                     <form onsubmit="loginAdmin(event)">
-                        <label for="password">كلمة السر:</label>
+                        <label for="password">🔑 كلمة السر:</label>
                         <input type="password" id="password" name="password" required>
-                        <button type="submit">دخول</button>
+                        <button type="submit">دخول 🔓</button>
                     </form>
+                    <p style="margin-top: 20px;">كلمة السر: <strong>admin123</strong></p>
                 </div>
-
                 <div id="adminPanel" style="display: none;">
-                    <h3>أهلاً في لوحة التحكم</h3>
-                    <button onclick="logoutAdmin()">تسجيل الخروج</button>
-
-                    <h3 style="margin-top: 30px;">إضافة ملف للتحميل</h3>
+                    <h3>👋 أهلاً في لوحة التحكم!</h3>
+                    <button onclick="logoutAdmin()">تسجيل الخروج 🚪</button>
+                    
+                    <h3 style="margin-top: 30px;">📁 إدارة الملفات</h3>
                     <form onsubmit="addFile(event)">
                         <label for="fileName">اسم الملف:</label>
-                        <input type="text" id="fileName" name="fileName" required>
-
+                        <input type="text" id="fileName" required>
                         <label for="fileDesc">وصف الملف:</label>
-                        <textarea id="fileDesc" name="fileDesc" required></textarea>
-
+                        <textarea id="fileDesc" required></textarea>
                         <label for="fileLink">رابط التحميل:</label>
-                        <input type="url" id="fileLink" name="fileLink" required>
-
+                        <input type="url" id="fileLink" required>
                         <label for="filePassword">كلمة سر الملف (اختياري):</label>
-                        <input type="password" id="filePassword" name="filePassword">
-
-                        <button type="submit">إضافة الملف</button>
+                        <input type="password" id="filePassword">
+                        <button type="submit">➕ إضافة ملف</button>
                     </form>
-
-                    <h3 style="margin-top: 30px;">الملفات المضافة</h3>
+                    
+                    <h3 style="margin-top: 30px;">📋 قائمة الملفات</h3>
                     <div id="filesList"></div>
-
-                    <h3 style="margin-top: 30px;">الرسائل المستلمة</h3>
-                    <div id="messagesList"></div>
-
-                    <h3 style="margin-top: 30px;">تغيير كلمة السر</h3>
+                    
+                    <h3 style="margin-top: 30px;">📨 الرسائل المستلمة</h3>
+                    <div id="messagesList" class="messages-list"></div>
+                    
+                    <h3 style="margin-top: 30px;">🔑 تغيير كلمة السر</h3>
                     <form onsubmit="changePassword(event)">
                         <label for="oldPassword">كلمة السر القديمة:</label>
-                        <input type="password" id="oldPassword" name="oldPassword" required>
-
+                        <input type="password" id="oldPassword" required>
                         <label for="newPassword">كلمة السر الجديدة:</label>
-                        <input type="password" id="newPassword" name="newPassword" required>
-
-                        <button type="submit">تحديث كلمة السر</button>
+                        <input type="password" id="newPassword" required>
+                        <button type="submit">تحديث كلمة السر 🔐</button>
                     </form>
                 </div>
             </section>
         </main>
 
         <footer>
-            <p>&copy; 2026 المهندس محمد الهواري - جميع الحقوق محفوظة</p>
+            <p>&copy; 2026 المهندس محمد الهواري - جميع الحقوق محفوظة ©️</p>
+            <p>تم تطويره بـ ❤️ باستخدام تقنيات الويب الحديثة</p>
         </footer>
     </div>
 
     <script>
-        // البيانات المحلية
+        // ========== البيانات ==========
         let adminPassword = 'admin123';
         let isLoggedIn = false;
-        let files = JSON.parse(localStorage.getItem('files')) || [];
         let messages = JSON.parse(localStorage.getItem('messages')) || [];
-        let downloads = JSON.parse(localStorage.getItem('downloads')) || {};
+        let files = JSON.parse(localStorage.getItem('files')) || [];
+        let totalDownloads = parseInt(localStorage.getItem('totalDownloads')) || 0;
 
-        // عرض القسم المختار
+        // ========== الإحصائيات ==========
+        function updateStats() {
+            document.getElementById('statDownloads').textContent = totalDownloads;
+        }
+
+        // ========== الأصوات ==========
+        function playSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+                gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.1);
+            } catch(e) { console.log('Audio not supported'); }
+        }
+
+        // ========== التنقل ==========
         function showSection(sectionId) {
-            const sections = document.querySelectorAll('section');
-            sections.forEach(section => section.classList.remove('active'));
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
             document.getElementById(sectionId).classList.add('active');
+            window.scrollTo(0, 0);
         }
 
-        // عرض نموذج تسجيل الدخول
-        function showAdminLogin() {
-            showSection('admin');
+        function showNotification(message, isError = false) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.style.background = isError ? '#ff3333' : '#0066cc';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            setTimeout(() => {
+                notification.style.animation = 'slideIn 0.3s reverse';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
         }
 
-        // تسجيل الدخول
-        function loginAdmin(event) {
-            event.preventDefault();
-            const password = document.getElementById('password').value;
-            
-            if (password === adminPassword) {
-                isLoggedIn = true;
-                document.getElementById('loginForm').style.display = 'none';
-                document.getElementById('adminPanel').style.display = 'block';
-                loadFiles();
-                loadMessages();
-                alert('تم تسجيل الدخول بنجاح!');
-            } else {
-                alert('كلمة السر غير صحيحة!');
-            }
-        }
-
-        // تسجيل الخروج
-        function logoutAdmin() {
-            isLoggedIn = false;
-            document.getElementById('loginForm').style.display = 'block';
-            document.getElementById('adminPanel').style.display = 'none';
-            document.getElementById('password').value = '';
-            showSection('home');
-        }
-
-        // إضافة ملف
+        // ========== إدارة الملفات (للمدير) ==========
         function addFile(event) {
             event.preventDefault();
-            
             const file = {
                 id: Date.now(),
                 name: document.getElementById('fileName').value,
@@ -449,109 +615,240 @@
                 downloads: 0,
                 date: new Date().toLocaleDateString('ar-EG')
             };
-
             files.push(file);
             localStorage.setItem('files', JSON.stringify(files));
-            
             event.target.reset();
-            loadFiles();
-            alert('تم إضافة الملف بنجاح!');
+            loadFilesList();
+            loadPublicDownloads();
+            showNotification('✅ تم إضافة الملف بنجاح!');
         }
 
-        // تحميل الملفات
-        function loadFiles() {
-            const filesList = document.getElementById('filesList');
-            filesList.innerHTML = '';
-            
-            files.forEach(file => {
-                const fileDiv = document.createElement('div');
-                fileDiv.className = 'service-card';
-                fileDiv.innerHTML = `
-                    <h4>${file.name}</h4>
-                    <p>${file.description}</p>
-                    <p>التحميلات: ${file.downloads} | التاريخ: ${file.date}</p>
-                    <button onclick="editFile(${file.id})">تعديل</button>
-                    <button onclick="deleteFile(${file.id})">حذف</button>
-                `;
-                filesList.appendChild(fileDiv);
-            });
+        function loadFilesList() {
+            const container = document.getElementById('filesList');
+            if (!container) return;
+            if (files.length === 0) {
+                container.innerHTML = '<p>لا توجد ملفات مضافة</p>';
+                return;
+            }
+            container.innerHTML = files.map(file => `
+                <div class="file-item">
+                    <div class="file-info">
+                        <strong>${file.name}</strong><br>
+                        <small>${file.description}</small><br>
+                        <small>📥 ${file.downloads} تحميل | 📅 ${file.date}</small>
+                        ${file.password ? '<span class="badge">🔒 محمي</span>' : '<span class="badge">🔓 مفتوح</span>'}
+                    </div>
+                    <div class="file-actions">
+                        <button onclick="editFile(${file.id})">✏️ تعديل</button>
+                        <button onclick="deleteFile(${file.id})" style="background:#ff3333;">🗑️ حذف</button>
+                    </div>
+                </div>
+            `).join('');
         }
 
-        // حذف ملف
+        function editFile(id) {
+            const file = files.find(f => f.id === id);
+            if (!file) return;
+            const newName = prompt('الاسم الجديد:', file.name);
+            const newDesc = prompt('الوصف الجديد:', file.description);
+            const newLink = prompt('رابط التحميل الجديد:', file.link);
+            const newPass = prompt('كلمة السر الجديدة (اتركها فارغة للإزالة):', file.password);
+            if (newName) file.name = newName;
+            if (newDesc) file.description = newDesc;
+            if (newLink) file.link = newLink;
+            file.password = newPass || '';
+            localStorage.setItem('files', JSON.stringify(files));
+            loadFilesList();
+            loadPublicDownloads();
+            showNotification('✅ تم تعديل الملف!');
+        }
+
         function deleteFile(id) {
             if (confirm('هل تريد حذف هذا الملف؟')) {
                 files = files.filter(f => f.id !== id);
                 localStorage.setItem('files', JSON.stringify(files));
-                loadFiles();
-                alert('تم حذف الملف بنجاح!');
+                loadFilesList();
+                loadPublicDownloads();
+                showNotification('✅ تم حذف الملف!');
             }
         }
 
-        // إرسال رسالة
+        // ========== عرض الملفات للزوار ==========
+        function loadPublicDownloads() {
+            const container = document.getElementById('publicDownloadsList');
+            if (!container) return;
+            if (files.length === 0) {
+                container.innerHTML = '<p>📭 لا توجد ملفات متاحة للتحميل حالياً</p>';
+                return;
+            }
+            container.innerHTML = files.map(file => `
+                <div class="card">
+                    <h4>📄 ${file.name}</h4>
+                    <p>${file.description}</p>
+                    <small>📅 أضيف في: ${file.date}</small>
+                    ${file.password ? 
+                        `<button onclick="requestPassword(${file.id})">🔒 تحميل (محمي)</button>` :
+                        `<button onclick="downloadFileById(${file.id})">⬇️ تحميل</button>`
+                    }
+                </div>
+            `).join('');
+        }
+
+        function requestPassword(fileId) {
+            const file = files.find(f => f.id === fileId);
+            if (!file) return;
+            const modal = document.createElement('div');
+            modal.className = 'password-modal';
+            modal.innerHTML = `
+                <div class="password-modal-content">
+                    <h3>🔒 ملف محمي</h3>
+                    <p>${file.name}</p>
+                    <input type="password" id="modalPassword" placeholder="أدخل كلمة السر">
+                    <button onclick="verifyAndDownload(${fileId})">تأكيد</button>
+                    <button onclick="this.closest('.password-modal').remove()">إلغاء</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function verifyAndDownload(fileId) {
+            const password = document.getElementById('modalPassword')?.value;
+            const file = files.find(f => f.id === fileId);
+            if (file.password && file.password !== password) {
+                alert('❌ كلمة السر غير صحيحة');
+                return;
+            }
+            document.querySelector('.password-modal')?.remove();
+            downloadFileById(fileId);
+        }
+
+        function downloadFileById(fileId) {
+            const file = files.find(f => f.id === fileId);
+            if (file && file.link) {
+                file.downloads = (file.downloads || 0) + 1;
+                totalDownloads++;
+                localStorage.setItem('files', JSON.stringify(files));
+                localStorage.setItem('totalDownloads', totalDownloads);
+                updateStats();
+                window.open(file.link, '_blank');
+                showNotification(`⬇️ جاري تحميل: ${file.name}`);
+                if (isLoggedIn) loadFilesList();
+            } else {
+                showNotification('❌ رابط التحميل غير صالح', true);
+            }
+        }
+
+        // ========== إدارة الرسائل ==========
         function sendMessage(event) {
             event.preventDefault();
-            
             const message = {
                 id: Date.now(),
                 name: document.getElementById('name').value,
                 email: document.getElementById('email').value,
-                phone: document.getElementById('phone').value,
+                phone: document.getElementById('phone').value || 'غير مدخل',
+                subject: document.getElementById('subject').value,
                 message: document.getElementById('message').value,
-                date: new Date().toLocaleDateString('ar-EG') + ' ' + new Date().toLocaleTimeString('ar-EG')
+                date: new Date().toLocaleString('ar-EG')
             };
-
             messages.push(message);
             localStorage.setItem('messages', JSON.stringify(messages));
-            
             event.target.reset();
-            alert('شكراً! تم استقبال رسالتك بنجاح');
+            showNotification('✅ تم إرسال رسالتك بنجاح!');
         }
 
-        // تحميل الرسائل
         function loadMessages() {
-            const messagesList = document.getElementById('messagesList');
-            messagesList.innerHTML = '';
-            
-            messages.forEach(msg => {
-                const msgDiv = document.createElement('div');
-                msgDiv.className = 'service-card';
-                msgDiv.innerHTML = `
-                    <h4>من: ${msg.name}</h4>
-                    <p><strong>البريد:</strong> ${msg.email}</p>
-                    <p><strong>الهاتف:</strong> ${msg.phone || 'لم يتم إدراجه'}</p>
-                    <p><strong>الرسالة:</strong> ${msg.message}</p>
-                    <p><small>التاريخ: ${msg.date}</small></p>
-                    <button onclick="deleteMessage(${msg.id})">حذف</button>
-                `;
-                messagesList.appendChild(msgDiv);
-            });
+            const container = document.getElementById('messagesList');
+            if (!container) return;
+            if (messages.length === 0) {
+                container.innerHTML = '<p>لا توجد رسائل</p>';
+                return;
+            }
+            container.innerHTML = messages.map(msg => `
+                <div class="message-item">
+                    <strong>${msg.name}</strong> - ${msg.date}<br>
+                    <small>📧 ${msg.email} | 📱 ${msg.phone}</small>
+                    <p><strong>الموضوع:</strong> ${msg.subject}</p>
+                    <p>${msg.message}</p>
+                    <button onclick="deleteMessage(${msg.id})" style="background:#ff3333;">حذف</button>
+                </div>
+            `).join('');
         }
 
-        // حذف رسالة
         function deleteMessage(id) {
-            if (confirm('هل تريد حذف هذه الرسالة؟')) {
+            if (confirm('حذف الرسالة؟')) {
                 messages = messages.filter(m => m.id !== id);
                 localStorage.setItem('messages', JSON.stringify(messages));
                 loadMessages();
-                alert('تم حذف الرسالة بنجاح!');
+                showNotification('✅ تم حذف الرسالة');
             }
         }
 
-        // تغيير كلمة السر
-        function changePassword(event) {
+        // ========== أدوات وألعاب ==========
+        function colorTool() { prompt('🎨 محرر الألوان\nأدخل لون بالعربي أو الإنجليزي:', 'أحمر'); }
+        function passwordGenerator() { 
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
+            let pass = '';
+            for(let i=0; i<12; i++) pass += chars[Math.floor(Math.random() * chars.length)];
+            prompt('🔐 كلمة السر المقترحة:', pass);
+        }
+        function textConverter() { 
+            const text = prompt('📝 أدخل النص:', 'مرحبا بالعالم');
+            if(text) alert(` uppercase: ${text.toUpperCase()}\n lowercase: ${text.toLowerCase()}`);
+        }
+        function showCourse(course) { showNotification(`📚 كورس ${course} - سيتم إطلاقه قريباً!`); }
+        function memoryGame() { showNotification('🎮 لعبة الذاكرة - قريباً!'); }
+        function snakeGame() { showNotification('🐍 لعبة الثعبان - قريباً!'); }
+        function numberGame() { 
+            const random = Math.floor(Math.random() * 100) + 1;
+            alert('🎲 لعبة تخمين الرقم!\nحاول تخمين رقم بين 1 و 100');
+        }
+        function showNews() { showNotification('📰 سيتم إضافة الأخبار قريباً - تابعنا!'); }
+
+        // ========== لوحة التحكم ==========
+        function loginAdmin(event) {
             event.preventDefault();
-            
-            const oldPassword = document.getElementById('oldPassword').value;
-            const newPassword = document.getElementById('newPassword').value;
-            
-            if (oldPassword === adminPassword) {
-                adminPassword = newPassword;
-                event.target.reset();
-                alert('تم تحديث كلمة السر بنجاح!');
+            const password = document.getElementById('password').value;
+            if (password === adminPassword) {
+                isLoggedIn = true;
+                document.getElementById('loginForm').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+                loadFilesList();
+                loadMessages();
+                showNotification('✅ تم تسجيل الدخول!');
             } else {
-                alert('كلمة السر القديمة غير صحيحة!');
+                showNotification('❌ كلمة السر غير صحيحة!', true);
             }
         }
+
+        function logoutAdmin() {
+            isLoggedIn = false;
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('adminPanel').style.display = 'none';
+            document.getElementById('password').value = '';
+            showSection('home');
+            showNotification('👋 تم تسجيل الخروج');
+        }
+
+        function changePassword(event) {
+            event.preventDefault();
+            const oldPass = document.getElementById('oldPassword').value;
+            const newPass = document.getElementById('newPassword').value;
+            if (oldPass === adminPassword) {
+                adminPassword = newPass;
+                event.target.reset();
+                showNotification('✅ تم تغيير كلمة السر!');
+            } else {
+                showNotification('❌ كلمة السر القديمة غير صحيحة!', true);
+            }
+        }
+
+        function showAdminLogin() { showSection('admin'); }
+
+        // ========== التحميل الأولي ==========
+        window.addEventListener('load', () => {
+            updateStats();
+            loadPublicDownloads();
+        });
     </script>
 </body>
 </html>
